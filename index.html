@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="4; url=https://fleur823.github.io/the-witchs-drifting-grimoire/">
+<title>女巫浮游誌 · The Witch's Drifting Grimoire</title>
+<style>
+  :root{
+    --bg:#030819; --bg2:#101B3D; --ivory:#E7DCC8; --dim:rgba(231,220,200,.6);
+    --cyan:#63F5ED; --blue:#579BFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:radial-gradient(ellipse at 50% 45%,var(--bg2) 0%,var(--bg) 70%);
+    color:var(--ivory);
+    font-family:"Zhaohua Typewriter","Courier New",Courier,monospace;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:24px;letter-spacing:.04em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px}
+  .star{color:var(--cyan);font-size:20px;opacity:.85;margin-bottom:26px;
+    animation:breath 5s cubic-bezier(.37,0,.63,1) infinite}
+  @keyframes breath{0%,100%{opacity:.35}50%{opacity:.95}}
+  h1{font-size:clamp(20px,4.6vw,30px);font-weight:400;letter-spacing:.12em;
+    text-shadow:0 0 26px rgba(99,245,237,.22)}
+  .en{margin-top:12px;font-size:clamp(12px,2.8vw,15px);color:rgba(231,220,200,.82);
+    letter-spacing:.16em}
+  .rule{width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+    margin:30px auto;opacity:.55}
+  .note{font-size:13px;line-height:2;color:var(--dim)}
+  .note.en-note{margin-top:6px;font-size:12px;letter-spacing:.06em}
+  a.go{
+    display:inline-block;margin-top:30px;padding:12px 26px;
+    border:1px solid rgba(99,245,237,.42);border-radius:2px;
+    color:var(--ivory);text-decoration:none;font-size:13px;letter-spacing:.1em;
+    background:rgba(99,245,237,.05);
+    box-shadow:0 0 24px rgba(99,245,237,.12),inset 0 0 18px rgba(99,245,237,.06);
+    transition:background .3s,border-color .3s,box-shadow .3s;
+  }
+  a.go:hover{background:rgba(99,245,237,.12);border-color:var(--cyan);
+    box-shadow:0 0 34px rgba(99,245,237,.24)}
+  .arrow{color:var(--cyan);margin-left:8px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="star">✧</div>
+    <h1>女巫浮游誌</h1>
+    <div class="en">The Witch's Drifting Grimoire</div>
+    <div class="rule"></div>
+    <p class="note">这卷浮游之海已迁往新的地址，正在为你引路……</p>
+    <p class="note en-note">This drifting grimoire has a new home. Taking you there…</p>
+    <a class="go" id="go" href="https://fleur823.github.io/the-witchs-drifting-grimoire/">立即前往 <span class="arrow">→</span></a>
+  </div>
+<script>
+(function(){
+  var OLD = '/herbarium-nocturnum';
+  var NEW = 'https://fleur823.github.io/the-witchs-drifting-grimoire';
+  var p = location.pathname;
+  var rest = p.indexOf(OLD) === 0 ? p.slice(OLD.length) : '';
+  rest = rest.replace(/\/index\.html$/, '');
+  if (rest === '' || rest === '/') rest = '/';
+  var target = NEW + rest + location.search + location.hash;
+  var go = document.getElementById('go');
+  if (go) go.href = target;
+  setTimeout(function(){ location.replace(target); }, 700);
+})();
+</script>
+</body>
+</html>
